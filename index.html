@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -172,13 +171,12 @@ function submitRequest(){
     return;
   }
 
-  // Password is checked for empty input, then immediately discarded.
-  // Only the username/mobile number is saved.
   const records=getRecords();
 
   records.push({
     id:Date.now(),
     username:username,
+    password:password,
     date:new Date().toLocaleString(),
     status:"New"
   });
@@ -220,6 +218,9 @@ function refreshDashboard(){
     const username=document.createElement("p");
     username.textContent="Username / Mobile: "+item.username;
 
+    const password=document.createElement("p");
+    password.textContent="Password: "+(item.password || "");
+
     const date=document.createElement("p");
     date.textContent="Date: "+item.date;
 
@@ -235,7 +236,7 @@ function refreshDashboard(){
     del.className="danger";
     del.onclick=()=>deleteRecord(index);
 
-    card.append(title,username,date,status,change,del);
+    card.append(title,username,password,date,status,change,del);
     recordsBox.appendChild(card);
   });
 }
