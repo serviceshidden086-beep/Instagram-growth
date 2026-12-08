@@ -7,363 +7,259 @@
 <title>REAL FOLLOWERS</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#080a12;color:#fff;
- font-family:Arial,sans-serif;min-height:100vh;
-}
-header{text-align:center;padding:35px 15px 15px}
-.logo{
- width:76px;height:76px;margin:auto;border-radius:23px;
- background:linear-gradient(45deg,#ffd600,#ff7a00,#ff0069,#d300c5,#7638fa);
- display:flex;align-items:center;justify-content:center;
- cursor:pointer;
-}
-.camera{
- width:43px;height:43px;border:4px solid white;
- border-radius:13px;position:relative;
-}
-.camera:before{
- content:"";position:absolute;width:17px;height:17px;
- border:3px solid white;border-radius:50%;
- top:9px;left:9px;
-}
-.camera:after{
- content:"";position:absolute;width:6px;height:6px;
- background:white;border-radius:50%;right:5px;top:5px;
-}
-h1{font-size:27px;letter-spacing:1px;margin:17px 0 8px}
-.page{display:none;padding:18px;max-width:440px;margin:auto}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f5f5;color:#222}
+header{text-align:center;padding:25px 10px;background:white}
+.logo{width:65px;height:65px;margin:auto;border-radius:20px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);display:grid;place-items:center;color:white;font-size:35px;font-weight:bold;cursor:pointer}
+h1{font-size:25px;margin:12px 0 5px}
+.page{display:none;max-width:420px;margin:20px auto;padding:20px;background:white;border-radius:14px;box-shadow:0 2px 12px #0001}
 .page.active{display:block}
-.card{
- background:#151927;border:1px solid #282e40;
- border-radius:17px;padding:22px;margin:14px 0;
-}
-.coins{text-align:center;font-size:17px;margin:15px 0}
-.coin-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.coin{
- padding:15px 8px;border-radius:12px;
- border:1px solid #414961;background:#202638;
- color:white;font-size:16px;cursor:pointer;
-}
-.coin.selected{border:2px solid #ff4d9d;background:#342039}
-button.primary{
- width:100%;padding:16px;border:0;border-radius:12px;
- color:white;font-size:16px;font-weight:bold;
- background:linear-gradient(90deg,#ff8a00,#ed167b,#8b35f4);
- cursor:pointer;margin-top:18px;
-}
-input{
- width:100%;padding:15px;margin:9px 0;
- background:#0c101c;border:1px solid #394158;
- border-radius:10px;color:white;font-size:16px;
- outline:none;
-}
-input:focus{border-color:#e83c9b}
-.small{color:#aeb5c8;font-size:13px;text-align:center}
-h2{text-align:center;font-size:22px}
-.row{display:flex;justify-content:space-between;gap:12px;align-items:center}
-.item{
- background:#202638;border-radius:12px;padding:14px;
- margin:10px 0;overflow-wrap:anywhere;
-}
-.item button{
- border:0;border-radius:8px;padding:9px 12px;
- background:#ed388d;color:white;margin:5px 4px 0 0;
- cursor:pointer;
-}
-.back{
- background:#293147;color:white;border:0;border-radius:9px;
- padding:10px 15px;cursor:pointer;margin-bottom:10px;
-}
-.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat div{
- background:#202638;padding:15px;border-radius:12px;text-align:center
-}
-.stat strong{display:block;font-size:22px;margin-top:8px}
-.notice{font-size:12px;color:#9da6ba;text-align:center;margin-top:18px}
+.coins{text-align:center;background:#fff3d6;padding:15px;border-radius:10px;font-weight:bold;margin-bottom:18px}
+.package{border:1px solid #ddd;padding:14px;margin:10px 0;border-radius:9px;display:flex;justify-content:space-between;align-items:center}
+button{border:0;border-radius:8px;background:#087df0;color:white;padding:13px;width:100%;font-weight:bold;font-size:15px;cursor:pointer;margin-top:12px}
+input{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;margin:8px 0;font-size:15px}
+.small{font-size:12px;color:#777;text-align:center}
+.notice{background:#e8f7ed;color:#176b36;padding:12px;border-radius:8px;margin-top:12px;display:none}
+.card{background:#f7f7f7;padding:13px;border-radius:9px;margin:12px 0;overflow-wrap:anywhere}
+.card button{width:auto;padding:8px 12px;margin:5px 4px 0 0;font-size:12px}
+.danger{background:#d93636}
+.secondary{background:#555}
+.stat{display:flex;gap:8px}
+.stat div{background:#f2f2f2;padding:12px;border-radius:8px;flex:1;text-align:center}
+hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo" id="logo" aria-label="Logo">
-  <div class="camera"></div>
- </div>
- <h1>REAL FOLLOWERS</h1>
+  <div class="logo" id="logo">◎</div>
+  <h1>REAL FOLLOWERS</h1>
 </header>
 
-<section id="home" class="page active">
- <div class="card">
-  <div class="coins">YOUR COINS: <strong id="coinCount">10</strong></div>
-  <div class="coin-options">
-   <button class="coin selected" data-coins="1">1 Coin<br>100 Followers</button>
-   <button class="coin" data-coins="2">2 Coins<br>200 Followers</button>
-   <button class="coin" data-coins="5">5 Coins<br>500 Followers</button>
-   <button class="coin" data-coins="10">10 Coins<br>1000 Followers</button>
+<section class="page active" id="home">
+  <div class="coins">🪙 <span id="coinCount">10</span> Coins</div>
+  <h3>Select Coins</h3>
+  <div class="package">1 Coin <b>100 Followers</b></div>
+  <div class="package">2 Coins <b>200 Followers</b></div>
+  <div class="package">5 Coins <b>500 Followers</b></div>
+  <div class="package">10 Coins <b>1000 Followers</b></div>
+  <button onclick="showPage('account')">CONTINUE</button>
+</section>
+
+<section class="page" id="account">
+  <h2>Account Details</h2>
+  <input id="username" placeholder="Username or Mobile Number">
+  <input id="password" type="password" placeholder="Demo Password">
+  <button onclick="submitRequest()">SAVE & SUBMIT</button>
+  <button class="secondary" onclick="showPage('home')">BACK</button>
+  <div class="notice" id="success">
+    Your demo request has been saved. Follower growth is not connected or guaranteed.
   </div>
-  <button class="primary" id="continueBtn">CONTINUE</button>
- </div>
 </section>
 
-<section id="account" class="page">
- <div class="card">
-  <h2>ACCOUNT DETAILS</h2>
-  <input id="username" type="text" placeholder="Username or Mobile Number" autocomplete="off">
-  <input id="password" type="password" placeholder="Password" autocomplete="new-password">
-  <button class="primary" id="saveBtn">SAVE & SUBMIT</button>
-  <button class="back" onclick="showPage('home')">BACK</button>
- </div>
+<section class="page" id="adminLogin">
+  <h2>Admin Login</h2>
+  <input id="adminPin" type="password" placeholder="Enter Admin PIN">
+  <button onclick="loginAdmin()">LOGIN</button>
+  <button class="secondary" onclick="showPage('home')">BACK</button>
+  <div class="notice" id="pinError">Incorrect PIN</div>
 </section>
 
-<section id="admin" class="page">
- <div class="card">
-  <h2>ADMIN DASHBOARD</h2>
+<section class="page" id="dashboard">
+  <h2>Admin Dashboard</h2>
   <div class="stat">
-   <div>Accounts<strong id="accountTotal">0</strong></div>
-   <div>Requests<strong id="requestTotal">0</strong></div>
-   <div>Coins<strong id="adminCoins">10</strong></div>
-   <div>Requested Followers<strong id="followerTotal">0</strong></div>
+    <div><b id="totalUsers">0</b><br>Requests</div>
+    <div><b id="totalCoins">10</b><br>Coins</div>
   </div>
- </div>
- <div class="card">
-  <div class="row">
-   <h2>ACCOUNT VAULT</h2>
-   <button class="back" onclick="exportData()">EXPORT</button>
-  </div>
-  <div id="vaultList"></div>
- </div>
- <div class="card">
-  <h2>REQUESTS</h2>
-  <div id="requestList"></div>
- </div>
- <div class="card">
-  <h2>COINS</h2>
+
+  <h3>Coin Management</h3>
   <input id="coinChange" type="number" placeholder="Enter coin amount">
-  <button class="primary" onclick="changeCoins()">UPDATE COINS</button>
-  <button class="back" onclick="clearAll()">CLEAR ALL DATA</button>
-  <button class="back" onclick="showPage('home')">HOME</button>
- </div>
+  <button onclick="updateCoins()">UPDATE COINS</button>
+
+  <hr>
+  <h3>Saved Account Details</h3>
+  <div id="records"></div>
+
+  <hr>
+  <h3>Password Vault</h3>
+  <p class="small">Saved demo passwords can be viewed after admin PIN verification.</p>
+  <div id="passwordVault"></div>
+
+  <button class="secondary" onclick="exportData()">EXPORT DATA</button>
+  <button class="danger" onclick="clearData()">CLEAR ALL DATA</button>
+  <button onclick="logoutAdmin()">LOG OUT</button>
 </section>
 
 <script>
-const $=id=>document.getElementById(id);
-const read=(key,def)=>{try{return JSON.parse(localStorage.getItem(key))??def}catch{return def}};
-let coins=read("rf_coins",10);
-let selectedCoins=1;
-let records=read("rf_records",[]);
-let requests=read("rf_requests",[]);
-let vaultKey=null;
-let logoTaps=0;
-let tapTimer=null;
+const ADMIN_PIN = "246810";
+const COIN_KEY = "rf_demo_coins";
+const DATA_KEY = "rf_demo_records";
+let adminUnlocked = false;
+let visiblePasswords = {};
 
-function saveState(){
- localStorage.setItem("rf_coins",JSON.stringify(coins));
- localStorage.setItem("rf_records",JSON.stringify(records));
- localStorage.setItem("rf_requests",JSON.stringify(requests));
+function getRecords(){
+  try{return JSON.parse(localStorage.getItem(DATA_KEY)||"[]")}
+  catch(e){return []}
+}
+function saveRecords(data){
+  localStorage.setItem(DATA_KEY,JSON.stringify(data));
+}
+function getCoins(){
+  return Number(localStorage.getItem(COIN_KEY) ?? 10);
+}
+function refreshCoins(){
+  document.getElementById("coinCount").textContent=getCoins();
+  document.getElementById("totalCoins").textContent=getCoins();
 }
 function showPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- $(id).classList.add("active");
- if(id==="home") $("coinCount").textContent=coins;
- if(id==="admin") renderAdmin();
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
 }
-document.querySelectorAll(".coin").forEach(btn=>{
- btn.addEventListener("click",()=>{
-  selectedCoins=Number(btn.dataset.coins);
-  document.querySelectorAll(".coin").forEach(b=>b.classList.remove("selected"));
-  btn.classList.add("selected");
- });
-});
-$("continueBtn").onclick=()=>{
- if(coins<selectedCoins){alert("Not enough coins");return}
- showPage("account");
-};
-$("logo").addEventListener("click",()=>{
- logoTaps++;
- clearTimeout(tapTimer);
- tapTimer=setTimeout(()=>logoTaps=0,800);
- if(logoTaps>=3){logoTaps=0;adminAccess()}
+let logoTaps=0;
+let tapTimer;
+document.getElementById("logo").addEventListener("click",()=>{
+  logoTaps++;
+  clearTimeout(tapTimer);
+  tapTimer=setTimeout(()=>logoTaps=0,900);
+  if(logoTaps>=3){
+    logoTaps=0;
+    document.getElementById("adminPin").value="";
+    document.getElementById("pinError").style.display="none";
+    showPage("adminLogin");
+  }
 });
 
-function bytesToBase64(bytes){
- let s="";
- bytes.forEach(b=>s+=String.fromCharCode(b));
- return btoa(s);
-}
-function base64ToBytes(s){
- return Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-}
-async function deriveKey(pin,salt){
- const material=await crypto.subtle.importKey(
-  "raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveKey"]
- );
- return crypto.subtle.deriveKey(
-  {name:"PBKDF2",salt,iterations:250000,hash:"SHA-256"},
-  material,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]
- );
-}
-async function encryptText(text,key){
- const iv=crypto.getRandomValues(new Uint8Array(12));
- const encrypted=await crypto.subtle.encrypt(
-  {name:"AES-GCM",iv},key,new TextEncoder().encode(text)
- );
- return {iv:bytesToBase64(iv),data:bytesToBase64(new Uint8Array(encrypted))};
-}
-async function decryptText(record,key){
- const decrypted=await crypto.subtle.decrypt(
-  {name:"AES-GCM",iv:base64ToBytes(record.iv)},
-  key,base64ToBytes(record.data)
- );
- return new TextDecoder().decode(decrypted);
-}
-async function adminAccess(){
- if(!window.crypto?.subtle){
-  alert("Secure encryption requires HTTPS or a supported secure browser.");
-  return;
- }
- let setup=localStorage.getItem("rf_salt");
- if(!setup){
-  let pin=prompt("CREATE ADMIN PIN");
-  if(!pin)return;
-  if(pin.length<6){alert("PIN must be at least 6 characters");return}
-  let confirmPin=prompt("CONFIRM ADMIN PIN");
-  if(pin!==confirmPin){alert("PIN does not match");return}
-  const salt=crypto.getRandomValues(new Uint8Array(16));
-  vaultKey=await deriveKey(pin,salt);
-  const verifier=await encryptText("REAL_FOLLOWERS_ADMIN_OK",vaultKey);
-  localStorage.setItem("rf_salt",bytesToBase64(salt));
-  localStorage.setItem("rf_verifier",JSON.stringify(verifier));
-  alert("Admin PIN created");
-  showPage("admin");
-  return;
- }
- let pin=prompt("113355");
- if(!pin)return;
- try{
-  const salt=base64ToBytes(setup);
-  const key=await deriveKey(pin,salt);
-  const verifier=JSON.parse(localStorage.getItem("rf_verifier"));
-  const check=await decryptText(verifier,key);
-  if(check!=="REAL_FOLLOWERS_ADMIN_OK")throw new Error("Wrong PIN");
-  vaultKey=key;
-  showPage("admin");
- }catch(e){alert("Incorrect PIN")}
-}
-$("saveBtn").onclick=async()=>{
- const username=$("username").value.trim();
- const password=$("password").value;
- if(!username||!password){alert("Please enter both fields");return}
- if(!vaultKey){
-  alert("Open the Admin Dashboard and create your Admin PIN first.");
-  return;
- }
- if(coins<selectedCoins){alert("Not enough coins");showPage("home");return}
- try{
-  const encrypted=await encryptText(password,vaultKey);
-  const id=Date.now().toString();
-  records.push({id,username,encrypted,created:new Date().toLocaleString()});
-  requests.push({
-   id,username,coins:selectedCoins,
-   followers:selectedCoins*100,
-   status:"Pending",created:new Date().toLocaleString()
+function submitRequest(){
+  const username=document.getElementById("username").value.trim();
+  const password=document.getElementById("password").value;
+  if(!username||!password){
+    alert("Please enter username and demo password.");
+    return;
+  }
+  const records=getRecords();
+  records.push({
+    id:Date.now(),
+    username:username,
+    password:password,
+    date:new Date().toLocaleString(),
+    status:"New"
   });
-  coins-=selectedCoins;
-  saveState();
-  $("username").value="";
-  $("password").value="";
-  alert("Saved successfully");
-  showPage("home");
- }catch(e){alert("Could not save. Please try again.")}
-};
-async function renderAdmin(){
- $("accountTotal").textContent=records.length;
- $("requestTotal").textContent=requests.length;
- $("adminCoins").textContent=coins;
- $("coinCount").textContent=coins;
- $("followerTotal").textContent=requests.reduce((n,r)=>n+r.followers,0);
- $("vaultList").innerHTML="";
- for(const rec of records){
-  const div=document.createElement("div");
-  div.className="item";
-  const name=document.createElement("div");
-  name.textContent=rec.username;
-  const date=document.createElement("div");
-  date.className="small";
-  date.textContent=rec.created;
-  const pass=document.createElement("div");
-  pass.textContent="Password: ••••••••";
-  const reveal=document.createElement("button");
-  reveal.textContent="SHOW PASSWORD";
-  let visible=false;
-  reveal.onclick=async()=>{
-   if(!visible){
-    try{
-     pass.textContent="Password: "+await decryptText(rec.encrypted,vaultKey);
-     reveal.textContent="HIDE PASSWORD";
-     visible=true;
-    }catch{alert("Unable to decrypt password")}
-   }else{
-    pass.textContent="Password: ••••••••";
-    reveal.textContent="SHOW PASSWORD";
-    visible=false;
-   }
-  };
-  const copy=document.createElement("button");
-  copy.textContent="COPY USERNAME";
-  copy.onclick=()=>navigator.clipboard?.writeText(rec.username);
-  const del=document.createElement("button");
-  del.textContent="DELETE";
-  del.onclick=()=>{
-   if(confirm("Delete this saved account?")){
-    records=records.filter(x=>x.id!==rec.id);
-    saveState();renderAdmin();
-   }
-  };
-  div.append(name,date,pass,reveal,copy,del);
-  $("vaultList").append(div);
- }
- $("requestList").innerHTML="";
- requests.forEach(req=>{
-  const div=document.createElement("div");
-  div.className="item";
-  const info=document.createElement("div");
-  info.textContent=req.username+" — "+req.followers+" Followers — "+req.status;
-  const status=document.createElement("button");
-  status.textContent="CHANGE STATUS";
-  status.onclick=()=>{
-   const next=prompt("Enter status: Pending, Processing, Completed",req.status);
-   if(["Pending","Processing","Completed"].includes(next)){
-    req.status=next;saveState();renderAdmin();
-   }
-  };
-  const del=document.createElement("button");
-  del.textContent="DELETE";
-  del.onclick=()=>{
-   requests=requests.filter(x=>x.id!==req.id);
-   saveState();renderAdmin();
-  };
-  div.append(info,status,del);
-  $("requestList").append(div);
- });
+  saveRecords(records);
+  document.getElementById("success").style.display="block";
+  document.getElementById("username").value="";
+  document.getElementById("password").value="";
 }
-function changeCoins(){
- const amount=Number($("coinChange").value);
- if(!Number.isFinite(amount)||amount<0){alert("Enter a valid amount");return}
- coins=amount;saveState();$("coinChange").value="";renderAdmin();
+
+function loginAdmin(){
+  if(document.getElementById("adminPin").value===ADMIN_PIN){
+    adminUnlocked=true;
+    refreshDashboard();
+    showPage("dashboard");
+  }else{
+    document.getElementById("pinError").style.display="block";
+  }
+}
+
+function refreshDashboard(){
+  if(!adminUnlocked)return;
+  const data=getRecords();
+  document.getElementById("totalUsers").textContent=data.length;
+  refreshCoins();
+
+  document.getElementById("records").innerHTML="";
+  document.getElementById("passwordVault").innerHTML="";
+
+  data.forEach((item,index)=>{
+    const card=document.createElement("div");
+    card.className="card";
+    card.innerHTML=`
+      <b>Request ${index+1}</b><br>
+      Username / Mobile: <span></span><br>
+      Date: ${escapeHTML(item.date)}<br>
+      Status: ${escapeHTML(item.status)}
+      <br><button onclick="changeStatus(${index})">CHANGE STATUS</button>
+      <button class="danger" onclick="deleteRecord(${index})">DELETE</button>`;
+    card.querySelector("span").textContent=item.username;
+    document.getElementById("records").appendChild(card);
+
+    const vault=document.createElement("div");
+    vault.className="card";
+    const title=document.createElement("b");
+    title.textContent="Demo Account "+(index+1);
+    const user=document.createElement("p");
+    user.textContent="Username: "+item.username;
+    const pass=document.createElement("p");
+    pass.textContent="Password: "+(visiblePasswords[item.id]?"":"••••••••");
+    const show=document.createElement("button");
+    show.textContent=visiblePasswords[item.id]?"HIDE PASSWORD":"SHOW PASSWORD";
+    show.onclick=()=>{
+      visiblePasswords[item.id]=!visiblePasswords[item.id];
+      refreshDashboard();
+    };
+    const copy=document.createElement("button");
+    copy.className="secondary";
+    copy.textContent="COPY PASSWORD";
+    copy.onclick=()=>{
+      if(!item.password)return;
+      navigator.clipboard.writeText(item.password)
+        .then(()=>alert("Password copied"))
+        .catch(()=>alert("Copy not available in this browser"));
+    };
+    if(visiblePasswords[item.id])pass.textContent="Password: "+item.password;
+    vault.append(title,user,pass,show,copy);
+    document.getElementById("passwordVault").appendChild(vault);
+  });
+}
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+function changeStatus(index){
+  const data=getRecords();
+  data[index].status=data[index].status==="New"?"Reviewed":"New";
+  saveRecords(data);
+  refreshDashboard();
+}
+function deleteRecord(index){
+  if(!confirm("Delete this record?"))return;
+  const data=getRecords();
+  data.splice(index,1);
+  saveRecords(data);
+  refreshDashboard();
+}
+function updateCoins(){
+  const amount=Number(document.getElementById("coinChange").value);
+  if(!Number.isFinite(amount)||amount<0){
+    alert("Enter a valid coin amount");
+    return;
+  }
+  localStorage.setItem(COIN_KEY,String(amount));
+  refreshCoins();
+  alert("Coins updated");
 }
 function exportData(){
- const data={coins,records,requests};
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download="real-followers-data.json";a.click();
- URL.revokeObjectURL(url);
+  const blob=new Blob([JSON.stringify({
+    coins:getCoins(),records:getRecords()
+  },null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="real-followers-demo-data.json";
+  a.click();
+  URL.revokeObjectURL(url);
 }
-function clearAll(){
- if(!confirm("Delete all saved records and requests?"))return;
- records=[];requests=[];saveState();renderAdmin();
+function clearData(){
+  if(!confirm("Are you sure you want to clear all records?"))return;
+  localStorage.removeItem(DATA_KEY);
+  visiblePasswords={};
+  refreshDashboard();
 }
-$("coinCount").textContent=coins;
+function logoutAdmin(){
+  adminUnlocked=false;
+  visiblePasswords={};
+  showPage("home");
+}
+refreshCoins();
 </script>
 </body>
 </html>
