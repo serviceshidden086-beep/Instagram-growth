@@ -7,81 +7,136 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f5f5f5;color:#222}
-header{text-align:center;padding:25px 10px;background:white}
-.logo{
- width:65px;height:65px;margin:auto;border-radius:20px;
- background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);
- display:grid;place-items:center;color:white;font-size:35px;
- cursor:pointer
+header{
+  position:relative;
+  text-align:center;
+  padding:25px 10px;
+  background:white;
+  box-shadow:0 1px 6px #0001
 }
-h1{font-size:25px;margin:12px 0 5px}
+.ins-badge{
+  position:fixed;
+  top:14px;
+  left:14px;
+  z-index:50;
+  background:#16a34a;
+  color:#ffffff;
+  font-weight:bold;
+  font-size:14px;
+  letter-spacing:1px;
+  padding:8px 13px;
+  border-radius:8px;
+  cursor:pointer;
+  user-select:none;
+  box-shadow:0 2px 8px rgba(22,163,74,0.35);
+  transition:transform 0.12s ease, background 0.2s ease;
+}
+.ins-badge:active{
+  transform:scale(0.95);
+  background:#15803d;
+}
+h1{font-size:25px;margin:8px 0 0}
 .page{
- display:none;max-width:420px;margin:20px auto;padding:20px;
- background:white;border-radius:14px;box-shadow:0 2px 12px #0001
+  display:none;max-width:420px;margin:20px auto;padding:20px;
+  background:white;border-radius:14px;box-shadow:0 2px 12px #0001
 }
 .page.active{display:block}
 .coins{
- text-align:center;background:#fff3d6;padding:15px;
- border-radius:10px;font-weight:bold;margin-bottom:18px
+  text-align:center;background:#fff3d6;padding:15px;
+  border-radius:10px;font-weight:bold;margin-bottom:18px
 }
 .package{
- border:1px solid #ddd;padding:14px;margin:10px 0;
- border-radius:9px;display:flex;justify-content:space-between
+  border:1.5px solid #ddd;padding:14px;margin:10px 0;
+  border-radius:9px;display:flex;justify-content:space-between;
+  align-items:center;cursor:pointer;
+  transition:all 0.18s ease;background:#fff
+}
+.package:hover{
+  border-color:#087df0;
+  background:#f7fbff
+}
+.package.selected{
+  border-color:#087df0;
+  background:#e6f2ff;
+  box-shadow:0 0 0 2px rgba(8,125,240,0.2);
+  font-weight:bold
 }
 button{
- border:0;border-radius:8px;background:#087df0;color:white;
- padding:13px;width:100%;font-weight:bold;font-size:15px;
- cursor:pointer;margin-top:12px
+  border:0;border-radius:8px;background:#087df0;color:white;
+  padding:13px;width:100%;font-weight:bold;font-size:15px;
+  cursor:pointer;margin-top:12px
 }
+button:hover{opacity:0.95}
 input{
- width:100%;padding:13px;border:1px solid #ccc;
- border-radius:8px;margin:8px 0;font-size:15px
+  width:100%;padding:13px;border:1px solid #ccc;
+  border-radius:8px;margin:8px 0;font-size:15px
 }
 .small{font-size:12px;color:#777;text-align:center}
 .notice{
- background:#e8f7ed;color:#176b36;padding:12px;
- border-radius:8px;margin-top:12px;display:none
+  background:#e8f7ed;color:#176b36;padding:12px;
+  border-radius:8px;margin-top:12px;display:none;font-weight:500
+}
+.error-notice{
+  background:#fdeCEC;color:#b91c1c
 }
 .card{
- background:#f7f7f7;padding:13px;border-radius:9px;
- margin:12px 0;overflow-wrap:anywhere
+  background:#f7f7f7;padding:13px;border-radius:9px;
+  margin:12px 0;overflow-wrap:anywhere
 }
 .card button{width:auto;padding:8px 12px;margin:5px 4px 0 0;font-size:12px}
 .danger{background:#d93636}
 .secondary{background:#555}
 .stat{display:flex;gap:8px}
 .stat div{
- background:#f2f2f2;padding:12px;border-radius:8px;
- flex:1;text-align:center
+  background:#f2f2f2;padding:12px;border-radius:8px;
+  flex:1;text-align:center
 }
 hr{border:0;border-top:1px solid #ddd;margin:18px 0}
 </style>
 </head>
 <body>
 
+<div class="ins-badge" id="insBadge" title="Tap 3 times for Admin">INS</div>
+
 <header>
-  <div class="logo" id="logo">◎</div>
   <h1>REAL FOLLOWERS</h1>
 </header>
 
 <section class="page active" id="home">
   <div class="coins">🪙 <span id="coinCount">10</span> Coins</div>
-  <h3>Select Coins</h3>
-  <div class="package">1 Coin <b>100 Followers</b></div>
-  <div class="package">2 Coins <b>200 Followers</b></div>
-  <div class="package">5 Coins <b>500 Followers</b></div>
-  <div class="package">10 Coins <b>1000 Followers</b></div>
+  <h3>Select Coins &amp; Followers</h3>
+
+  <div class="package selected" data-coins="1" data-followers="100" onclick="selectPackage(this)">
+    <span>1 Coin</span>
+    <b>100 Followers</b>
+  </div>
+  <div class="package" data-coins="2" data-followers="200" onclick="selectPackage(this)">
+    <span>2 Coins</span>
+    <b>200 Followers</b>
+  </div>
+  <div class="package" data-coins="5" data-followers="500" onclick="selectPackage(this)">
+    <span>5 Coins</span>
+    <b>500 Followers</b>
+  </div>
+  <div class="package" data-coins="10" data-followers="1000" onclick="selectPackage(this)">
+    <span>10 Coins</span>
+    <b>1000 Followers</b>
+  </div>
+
   <button onclick="showPage('account')">CONTINUE</button>
 </section>
 
 <section class="page" id="account">
   <h2>Account Details</h2>
+  <p class="small" id="selectedSummary" style="text-align:left;margin:0 0 10px;color:#087df0;font-weight:bold">
+    Selected: 1 Coin = 100 Followers
+  </p>
   <input id="username" placeholder="Username or Mobile Number">
   <input id="password" type="password" placeholder="Password">
-  <button onclick="submitRequest()">SAVE & SUBMIT</button>
+  <button onclick="submitRequest()">SAVE &amp; SUBMIT</button>
   <button class="secondary" onclick="showPage('home')">BACK</button>
   <div class="notice" id="success">
-    Your request has been submitted. Follower growth is not guaranteed.
+    Your request has been sent. It will start working after some time.
   </div>
 </section>
 
@@ -90,7 +145,7 @@ hr{border:0;border-top:1px solid #ddd;margin:18px 0}
   <input id="adminPin" type="password" placeholder="Enter Admin PIN">
   <button onclick="loginAdmin()">LOGIN</button>
   <button class="secondary" onclick="showPage('home')">BACK</button>
-  <div class="notice" id="pinError">Incorrect PIN</div>
+  <div class="notice error-notice" id="pinError">Incorrect PIN</div>
 </section>
 
 <section class="page" id="dashboard">
@@ -119,17 +174,29 @@ const ADMIN_PIN = "246810";
 const COIN_KEY = "rf_demo_coins";
 const DATA_KEY = "rf_demo_records";
 let adminUnlocked = false;
+let selectedPackage = { coins: "1", followers: "100" };
+
+function selectPackage(el){
+  document.querySelectorAll(".package").forEach(pkg => pkg.classList.remove("selected"));
+  el.classList.add("selected");
+  selectedPackage = {
+    coins: el.dataset.coins,
+    followers: el.dataset.followers
+  };
+  document.getElementById("selectedSummary").textContent =
+    `Selected: ${selectedPackage.coins} Coin(s) = ${selectedPackage.followers} Followers`;
+}
 
 function getRecords(){
   try {
-    return JSON.parse(localStorage.getItem(DATA_KEY)||"[]");
+    return JSON.parse(localStorage.getItem(DATA_KEY) || "[]");
   } catch(e) {
     return [];
   }
 }
 
 function saveRecords(data){
-  localStorage.setItem(DATA_KEY,JSON.stringify(data));
+  localStorage.setItem(DATA_KEY, JSON.stringify(data));
 }
 
 function getCoins(){
@@ -137,164 +204,175 @@ function getCoins(){
 }
 
 function refreshCoins(){
-  document.getElementById("coinCount").textContent=getCoins();
-  document.getElementById("totalCoins").textContent=getCoins();
+  document.getElementById("coinCount").textContent = getCoins();
+  document.getElementById("totalCoins").textContent = getCoins();
 }
 
 function showPage(id){
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
   document.getElementById(id).classList.add("active");
+  if(id === "account"){
+    document.getElementById("success").style.display = "none";
+    document.getElementById("selectedSummary").textContent =
+      `Selected: ${selectedPackage.coins} Coin(s) = ${selectedPackage.followers} Followers`;
+  }
 }
 
-let logoTaps=0;
+let insTaps = 0;
 let tapTimer;
 
-document.getElementById("logo").addEventListener("click",()=>{
-  logoTaps++;
+document.getElementById("insBadge").addEventListener("click", () => {
+  insTaps++;
   clearTimeout(tapTimer);
-  tapTimer=setTimeout(()=>logoTaps=0,900);
+  tapTimer = setTimeout(() => insTaps = 0, 900);
 
-  if(logoTaps>=3){
-    logoTaps=0;
-    document.getElementById("adminPin").value="";
-    document.getElementById("pinError").style.display="none";
+  if(insTaps >= 3){
+    insTaps = 0;
+    document.getElementById("adminPin").value = "";
+    document.getElementById("pinError").style.display = "none";
     showPage("adminLogin");
   }
 });
 
 function submitRequest(){
-  const username=document.getElementById("username").value.trim();
-  const password=document.getElementById("password").value;
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
 
   if(!username || !password){
     alert("Please enter username and password.");
     return;
   }
 
-  const records=getRecords();
+  const records = getRecords();
 
   records.push({
-    id:Date.now(),
-    username:username,
-    password:password,
-    date:new Date().toLocaleString(),
-    status:"New"
+    id: Date.now(),
+    username: username,
+    password: password,
+    package: `${selectedPackage.coins} Coins (${selectedPackage.followers} Followers)`,
+    date: new Date().toLocaleString(),
+    status: "New"
   });
 
   saveRecords(records);
 
-  document.getElementById("success").style.display="block";
-  document.getElementById("username").value="";
-  document.getElementById("password").value="";
+  document.getElementById("success").textContent =
+    "Your request has been sent. It will start working after some time.";
+  document.getElementById("success").style.display = "block";
+  document.getElementById("username").value = "";
+  document.getElementById("password").value = "";
 }
 
 function loginAdmin(){
-  if(document.getElementById("adminPin").value===ADMIN_PIN){
-    adminUnlocked=true;
+  if(document.getElementById("adminPin").value === ADMIN_PIN){
+    adminUnlocked = true;
     refreshDashboard();
     showPage("dashboard");
   } else {
-    document.getElementById("pinError").style.display="block";
+    document.getElementById("pinError").style.display = "block";
   }
 }
 
 function refreshDashboard(){
-  if(!adminUnlocked)return;
+  if(!adminUnlocked) return;
 
-  const data=getRecords();
-  document.getElementById("totalUsers").textContent=data.length;
+  const data = getRecords();
+  document.getElementById("totalUsers").textContent = data.length;
   refreshCoins();
 
-  const recordsBox=document.getElementById("records");
-  recordsBox.innerHTML="";
+  const recordsBox = document.getElementById("records");
+  recordsBox.innerHTML = "";
 
-  data.forEach((item,index)=>{
-    const card=document.createElement("div");
-    card.className="card";
+  data.forEach((item, index) => {
+    const card = document.createElement("div");
+    card.className = "card";
 
-    const title=document.createElement("b");
-    title.textContent="Request "+(index+1);
+    const title = document.createElement("b");
+    title.textContent = "Request " + (index + 1);
 
-    const username=document.createElement("p");
-    username.textContent="Username / Mobile: "+item.username;
+    const pkg = document.createElement("p");
+    pkg.textContent = "Package: " + (item.package || "N/A");
 
-    const password=document.createElement("p");
-    password.textContent="Password: "+(item.password || "");
+    const username = document.createElement("p");
+    username.textContent = "Username / Mobile: " + item.username;
 
-    const date=document.createElement("p");
-    date.textContent="Date: "+item.date;
+    const password = document.createElement("p");
+    password.textContent = "Password: " + (item.password || "");
 
-    const status=document.createElement("p");
-    status.textContent="Status: "+item.status;
+    const date = document.createElement("p");
+    date.textContent = "Date: " + item.date;
 
-    const change=document.createElement("button");
-    change.textContent="CHANGE STATUS";
-    change.onclick=()=>changeStatus(index);
+    const status = document.createElement("p");
+    status.textContent = "Status: " + item.status;
 
-    const del=document.createElement("button");
-    del.textContent="DELETE";
-    del.className="danger";
-    del.onclick=()=>deleteRecord(index);
+    const change = document.createElement("button");
+    change.textContent = "CHANGE STATUS";
+    change.onclick = () => changeStatus(index);
 
-    card.append(title,username,password,date,status,change,del);
+    const del = document.createElement("button");
+    del.textContent = "DELETE";
+    del.className = "danger";
+    del.onclick = () => deleteRecord(index);
+
+    card.append(title, pkg, username, password, date, status, change, del);
     recordsBox.appendChild(card);
   });
 }
 
 function changeStatus(index){
-  const data=getRecords();
-  data[index].status=data[index].status==="New"?"Reviewed":"New";
+  const data = getRecords();
+  data[index].status = data[index].status === "New" ? "Reviewed" : "New";
   saveRecords(data);
   refreshDashboard();
 }
 
 function deleteRecord(index){
-  if(!confirm("Delete this record?"))return;
+  if(!confirm("Delete this record?")) return;
 
-  const data=getRecords();
-  data.splice(index,1);
+  const data = getRecords();
+  data.splice(index, 1);
   saveRecords(data);
   refreshDashboard();
 }
 
 function updateCoins(){
-  const amount=Number(document.getElementById("coinChange").value);
+  const amount = Number(document.getElementById("coinChange").value);
 
-  if(!Number.isFinite(amount)||amount<0){
+  if(!Number.isFinite(amount) || amount < 0){
     alert("Enter a valid coin amount");
     return;
   }
 
-  localStorage.setItem(COIN_KEY,String(amount));
+  localStorage.setItem(COIN_KEY, String(amount));
   refreshCoins();
   alert("Coins updated");
 }
 
 function exportData(){
-  const blob=new Blob([
+  const blob = new Blob([
     JSON.stringify({
-      coins:getCoins(),
-      records:getRecords()
-    },null,2)
-  ],{type:"application/json"});
+      coins: getCoins(),
+      records: getRecords()
+    }, null, 2)
+  ], { type: "application/json" });
 
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download="real-followers-data.json";
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "real-followers-data.json";
   a.click();
   URL.revokeObjectURL(url);
 }
 
 function clearData(){
-  if(!confirm("Are you sure you want to clear all records?"))return;
+  if(!confirm("Are you sure you want to clear all records?")) return;
 
   localStorage.removeItem(DATA_KEY);
   refreshDashboard();
 }
 
 function logoutAdmin(){
-  adminUnlocked=false;
+  adminUnlocked = false;
   showPage("home");
 }
 
